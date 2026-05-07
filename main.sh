@@ -27,7 +27,10 @@ hacer_pregunta() {
   while (( intento <= intentos_maximos )); do
     echo "$enunciado"
     echo -n "Intento $intento de $intentos_maximos: "
-    read -r respuesta
+    if ! read -r respuesta; then
+      echo
+      return 1
+    fi
 
     if ! es_entero "$respuesta"; then
       echo "Entrada invalida. Ingresa solo numeros enteros."
@@ -92,7 +95,11 @@ main() {
 
   while true; do
     mostrar_menu
-    read -r opcion
+    if ! read -r opcion; then
+      echo
+      echo "Gracias por jugar. Hasta luego."
+      break
+    fi
 
     case "$opcion" in
       1)
