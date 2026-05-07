@@ -3,13 +3,13 @@
 set -u
 
 mostrar_menu() {
-  echo "QUIZ MATEMATICO"
+  echo "QUIZ MATEMÁTICO"
   echo "1) Problemas de suma"
   echo "2) Problemas de resta"
-  echo "3) Problemas de multiplicacion"
-  echo "4) Problemas de division"
+  echo "3) Problemas de multiplicación"
+  echo "4) Problemas de división"
   echo "5) Salir"
-  echo -n "Elige una opcion: "
+  echo -n "Elige una opción: "
 }
 
 es_entero() {
@@ -33,17 +33,17 @@ hacer_pregunta() {
     fi
 
     if ! es_entero "$respuesta"; then
-      echo "Entrada invalida. Ingresa solo numeros enteros."
+      echo "Entrada inválida. Ingresa solo números enteros."
       continue
     fi
 
     if (( respuesta == respuesta_correcta )); then
-      echo "Correcto. Felicitaciones!"
+      echo "Correcto. ¡Felicitaciones!"
       return 0
     fi
 
     if (( intento < intentos_maximos )); then
-      echo "No es correcto, animo! Intentalo de nuevo."
+      echo "No es correcto, ¡ánimo! Inténtalo de nuevo."
     fi
 
     (( intento++ ))
@@ -57,7 +57,7 @@ problema_suma() {
   local a=$(( RANDOM % 101 ))
   local b=$(( RANDOM % 101 ))
   local respuesta=$(( a + b ))
-  hacer_pregunta "Cuanto es $a + $b?" "$respuesta"
+  hacer_pregunta "¿Cuánto es $a + $b?" "$respuesta"
 }
 
 problema_resta() {
@@ -72,14 +72,14 @@ problema_resta() {
   fi
 
   local respuesta=$(( a - b ))
-  hacer_pregunta "Cuanto es $a - $b?" "$respuesta"
+  hacer_pregunta "¿Cuánto es $a - $b?" "$respuesta"
 }
 
 problema_multiplicacion() {
   local a=$(( RANDOM % 100 + 1 ))
   local b=$(( RANDOM % 10 + 1 ))
   local respuesta=$(( a * b ))
-  hacer_pregunta "Cuanto es $a * $b?" "$respuesta"
+  hacer_pregunta "¿Cuánto es $a * $b?" "$respuesta"
 }
 
 problema_division() {
@@ -87,7 +87,7 @@ problema_division() {
   local b=$(( RANDOM % 10 + 1 ))
   local a=$(( a_base * b ))
   local respuesta=$(( a / b ))
-  hacer_pregunta "Cuanto es $a / $b?" "$respuesta"
+  hacer_pregunta "¿Cuánto es $a / $b?" "$respuesta"
 }
 
 main() {
@@ -119,7 +119,7 @@ main() {
         break
         ;;
       *)
-        echo "Opcion invalida. Elige 1, 2, 3, 4 o 5."
+        echo "Opción inválida. Elige 1, 2, 3, 4 o 5."
         ;;
     esac
 
